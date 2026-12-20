@@ -1,0 +1,30 @@
+[package]
+name = "proto-typed-paths"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Standalone: not a member of the engine workspace.
+[workspace]
+
+[dependencies]
+infino = { path = "..", default-features = false, features = ["test-helpers"] }
+arrow = "58"
+parquet = { version = "58", features = ["async", "object_store", "arrow", "variant_experimental"] }
+object_store = { version = "0.13", features = ["aws"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+futures = "0.3"
+bytes = "1"
+rayon = "1"
+jiter = "0.15"
+base64 = "0.22"
+zstd = "0.13"
+mimalloc = { version = "0.1", default-features = false }
+serde_json = "1"
+async-trait = "0.1"
+
+[profile.release]
+debug = 1
+
+[patch.crates-io]
+libmimalloc-sys = { git = "https://github.com/infino-ai/libmimalloc-sys", rev = "25a9fc5de321105cd48501374bfc6021a4ddc100" }
